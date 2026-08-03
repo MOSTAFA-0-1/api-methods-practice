@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package gps;
+
+// A single GPS fix.
+message GpsPoint {
+  double latitude = 1;
+  double longitude = 2;
+  double altitude = 3;
+  double accuracy = 4;
+  double speed = 5;
+  double bearing = 6;
+  int64 timestamp_ms = 7;
+}
+
+// A batch of GPS points for payload benchmarks.
+message GpsTrack {
+  repeated GpsPoint points = 1;
+  string device_id = 2;
+  string session_id = 3;
+}
